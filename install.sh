@@ -4,7 +4,8 @@ set -euo pipefail
 VERSION="${SSH_MCP_VERSION:-2.35.0}"
 TARGET_USER="${SSH_MCP_TARGET_USER:-ssh-mcp}"
 PROFILE_NAME="${SSH_MCP_PROFILE_NAME:-pi}"
-STATE_DIR="/var/lib/ssh-mcp-installer"
+STATE_DIR="${SSH_MCP_STATE_DIR:-/var/lib/ssh-mcp-installer}"
+SYSTEMD_DIR="${SSH_MCP_SYSTEMD_DIR:-/run/systemd/system}"
 PREFIX="[ssh-mcp]"
 
 info() {
@@ -45,7 +46,7 @@ if (( NODE_MAJOR < 20 || (NODE_MAJOR == 20 && NODE_MINOR < 6) )); then
 fi
 info "Node.js $(node -p 'process.versions.node') is geschikt."
 
-[[ -d /run/systemd/system ]] || fail "systemd is niet actief. Start deze installer op een normale Raspberry Pi OS-installatie."
+[[ -d "$SYSTEMD_DIR" ]] || fail "systemd is niet actief. Start deze installer op een normale Raspberry Pi OS-installatie."
 if systemctl cat ssh.service >/dev/null 2>&1; then
   systemctl enable --now ssh
 elif systemctl cat sshd.service >/dev/null 2>&1; then
