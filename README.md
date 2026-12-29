@@ -38,7 +38,7 @@ Er wordt geen HTTP-poort opengezet en geen publieke tunnel aangemaakt.
 2. `tools/list`, inclusief `read-command`;
 3. een echte `read-command` met `hostname` via SSH naar het ingestelde profiel.
 
-De unit tests gebruiken een MCP-double en controleren ook dat een toolfout niet ten onrechte als succes wordt gemeld. De GitHub Actions-workflow voert daarnaast de installer en de echte end-to-end verificatie uit op een schone Ubuntu-runner.
+De unit tests gebruiken een MCP-double en controleren ook dat een toolfout niet ten onrechte als succes wordt gemeld. Voer alle lokale controles uit met `bash test/run.sh`.
 
 ## Configuratie aanpassen
 
