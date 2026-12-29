@@ -1,0 +1,17 @@
+[defaults]
+defaultProfile = "pi"
+approvalMode = "ask-all"
+commandQuotaPerDay = 200
+
+[[profiles]]
+name = "pi"
+host = "127.0.0.1"
+port = 22
+user = "ssh-mcp"
+auth = "key"
+keyRef = "~/.ssh/ssh-mcp-ed25519"
+group = "prod"
+role = "viewer"
+readOnly = true
+approvalPolicy = "ask-all"
+commandQuotaPerDay = 200
