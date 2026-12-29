@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.config/
+id_ed25519
+id_ed25519.pub
+ssh-mcp-ed25519
+ssh-mcp-ed25519.pub
+*.pem
