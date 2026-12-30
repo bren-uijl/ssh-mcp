@@ -34,17 +34,33 @@ class VerifyTests(unittest.TestCase):
                 env=env,
             )
 
-    def test_handshake_tools_and_ssh_call_succeed(self):
+    def test_handshake_root_and_write_probe_succeed(self):
         result = self.run_verify()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("OK: MCP initialize", result.stdout)
         self.assertIn("OK: tools/list", result.stdout)
-        self.assertIn("mock-pi", result.stdout)
+        self.assertIn("SSH-doel is root", result.stdout)
+        self.assertIn("geschreven, teruggelezen en opgeruimd", result.stdout)
 
     def test_tool_error_is_not_reported_as_success(self):
         result = self.run_verify({"MOCK_SSH_MCP_FAIL": "1"})
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("FOUT:", result.stderr)
+
+    def test_non_root_target_is_refused(self):
+        result = self.run_verify({"MOCK_SSH_MCP_UID": "1000"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("SSH-doel is niet root", result.stderr)
+
+    def test_unexpected_approval_is_declined(self):
+        result = self.run_verify({"MOCK_SSH_MCP_ROGUE": "1"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Onverwachte goedkeuringsvraag geweigerd", result.stderr)
+
+    def test_missing_cleanup_confirmation_is_refused(self):
+        result = self.run_verify({"MOCK_SSH_MCP_NO_CLEANUP": "1"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("opruimproef", result.stderr)
 
 
 if __name__ == "__main__":
