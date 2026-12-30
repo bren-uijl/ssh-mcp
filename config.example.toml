@@ -1,3 +1,4 @@
+# ssh-mcp-installer: admin-write-v2
 [defaults]
 defaultProfile = "pi"
 approvalMode = "ask-all"
@@ -7,11 +8,14 @@ commandQuotaPerDay = 200
 name = "pi"
 host = "127.0.0.1"
 port = 22
-user = "ssh-mcp"
+user = "root"
 auth = "key"
 keyRef = "~/.ssh/ssh-mcp-ed25519"
 group = "prod"
-role = "viewer"
-readOnly = true
+role = "admin"
+readOnly = false
 approvalPolicy = "ask-all"
 commandQuotaPerDay = 200
+
+[policy.roleBindings.admin]
+prod = ["read-only", "safe", "destructive", "privileged"]
